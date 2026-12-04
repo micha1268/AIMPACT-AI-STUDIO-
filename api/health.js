@@ -24,12 +24,22 @@ export default function handler(req, res) {
     }])
   );
 
+  const supabaseConfigured = Boolean(
+    process.env.SUPABASE_URL && process.env.SUPABASE_PUBLISHABLE_KEY
+  );
+
   return res.status(200).json({
     app: "AIMPACT AI STUDIO",
     version: "0.1.0",
     api: "online",
+    backend: {
+      supabase: {
+        configured: supabaseConfigured,
+        status: supabaseConfigured ? "CONFIGURED_NOT_CONNECTION_TESTED" : "NOT_CONFIGURED"
+      }
+    },
     router: "NOT_CONFIGURED",
     providers,
-    note: "Configured means a server-side key exists; it does not prove provider availability."
+    note: "Configuration presence is not a live provider health check. Credentials are never returned."
   });
 }

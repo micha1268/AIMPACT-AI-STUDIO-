@@ -4,6 +4,7 @@
  */
 const PROVIDERS = [
   ["openrouter", "OPENROUTER_API_KEY"],
+  ["litellm", "LITELLM_API_KEY"],
   ["gemini", "GEMINI_API_KEY"],
   ["anthropic", "ANTHROPIC_API_KEY"],
   ["deepseek", "DEEPSEEK_API_KEY"]
@@ -23,6 +24,14 @@ export default function handler(req, res) {
       status: process.env[envName] ? "CONFIGURED_NOT_HEALTH_CHECKED" : "NOT_CONFIGURED"
     }])
   );
+
+  if (providers.litellm.configured) {
+    providers.litellm.baseUrlConfigured = Boolean(process.env.LITELLM_BASE_URL);
+    providers.litellm.modelConfigured = Boolean(process.env.LITELLM_MODEL);
+  }
+  if (providers.openrouter.configured) {
+    providers.openrouter.modelConfigured = Boolean(process.env.OPENROUTER_MODEL);
+  }
 
   const supabaseConfigured = Boolean(
     process.env.SUPABASE_URL && process.env.SUPABASE_PUBLISHABLE_KEY

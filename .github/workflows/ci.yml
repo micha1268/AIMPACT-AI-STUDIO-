@@ -17,6 +17,10 @@ jobs:
         with:
           node-version: 20
       - name: Run syntax checks
-        run: node --check src/main.js && node --check src/core/provider-router.js
+        run: |
+          node --check src/main.js
+          node --check src/core/provider-router.js
+          node --check api/health.js
+          node --check api/_lib/openai-compatible-adapters.js
       - name: Run unit tests
         run: node --test
